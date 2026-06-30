@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Market Madagascar</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+<script src="https://cdn.jsdelivr.net/npm/drazafindramalo@gmai.com/browser@4/dist/email.min.js"></script>
+
+<script>
+emailjs.init("PUBLIC_KEY");
+
+document.getElementById("contact-form").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    emailjs.sendForm(
+        "SERVICE_ID",
+        "TEMPLATE_ID",
+        this
+    ).then(function(){
+        alert("Votre message a été envoyé avec succès !");
+        document.getElementById("contact-form").reset();
+    }, function(error){
+        alert("Erreur : " + JSON.stringify(error));
+    });
+});
+</script>
+body{
+  background:#f5f5f5;
+  color:#222;
+  overflow-x:hidden;
+}
+
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:1000;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter:blur(10px);
+  padding:15px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  color:white;
+  font-size:2rem;
+  font-weight:800;
+}
+
+nav{
+  display:flex;
+  gap:25px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#ffb703;
+}
+
+.hero{
+  height:100vh;
+  background:
+  linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+  url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop') center/cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+
+.hero-content h1{
+  font-size:5rem;
+  font-weight:800;
+  margin-bottom:20px;
+}
+
+.hero-content p{
+  font-size:1.4rem;
+  margin-bottom:30px;
+}
+
+.hero button{
+  padding:15px 35px;
+  border:none;
+  border-radius:50px;
+  background:#ff7a00;
+  color:white;
+  font-size:1rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.hero button:hover{
+  transform:scale(1.05);
+  background:#ff3d00;
+}
+
+.banner{
+  background:linear-gradient(90deg,#ff7a00,#ff006e);
+  color:white;
+  text-align:center;
+  padding:18px;
+  font-size:1.2rem;
+  font-weight:600;
+}
+
+.section-title{
+  text-align:center;
+  font-size:3rem;
+  margin-bottom:20px;
+  font-weight:800;
+}
+
+.products{
+  padding:100px 50px;
+}
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:35px;
+  margin-top:50px;
+}
+
+.card{
+  background:white;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  transition:0.4s;
+  position:relative;
+}
+
+.card:hover{
+  transform:translateY(-12px);
+}
+
+.card img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+}
+
+.badge{
+  position:absolute;
+  top:15px;
+  left:15px;
+  background:#ff003c;
+  color:white;
+  padding:8px 14px;
+  border-radius:30px;
+  font-size:0.8rem;
+  font-weight:700;
+}
+
+.card-content{
+  padding:25px;
+}
+
+.card-content h3{
+  font-size:1.5rem;
+  margin-bottom:10px;
+}
+
+.card-content p{
+  color:#666;
+  margin-bottom:15px;
+}
+
+.price{
+  font-size:1.4rem;
+  font-weight:800;
+  color:#ff5400;
+  margin-bottom:15px;
+}
+
+.card button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:#ff7a00;
+  color:white;
+  font-size:1rem;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.card button:hover{
+  background:#ff006e;
+}
+
+.ads{
+  padding:100px 50px;
+  background:#111;
+  color:white;
+}
+
+.ads-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:30px;
+  margin-top:50px;
+}
+
+.ad-box{
+  border-radius:25px;
+  overflow:hidden;
+  position:relative;
+  height:350px;
+}
+
+.ad-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.ad-content{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(rgba(0,0,0,0.2),rgba(0,0,0,0.8));
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:30px;
+}
+
+.ad-content h2{
+  font-size:2rem;
+  margin-bottom:10px;
+}
+
+.ad-content p{
+  margin-bottom:15px;
+}
+
+.cart{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:260px;
+  background:white;
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  z-index:999;
+}
+
+.cart h3{
+  margin-bottom:15px;
+}
+
+#cartItems li{
+  margin:8px 0;
+}
+
+.contact{
+  padding:100px 20px;
+  text-align:center;
+}
+
+.contact form{
+  max-width:700px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.contact input,
+.contact textarea{
+  padding:18px;
+  border:none;
+  border-radius:15px;
+  background:white;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  font-size:1rem;
+}
+
+.contact textarea{
+  height:180px;
+  resize:none;
+}
+
+.contact button{
+  padding:18px;
+  border:none;
+  border-radius:15px;
+  background:#ff7a00;
+  color:white;
+  font-size:1rem;
+  font-weight:700;
+}
+
+footer{
+  background:#111;
+  color:white;
+  text-align:center;
+  padding:40px 20px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  padding:80px 50px;
+  background:white;
+}
+
+.stat-box{
+  background:linear-gradient(135deg,#ff7a00,#ff006e);
+  color:white;
+  padding:40px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.stat-box h1{
+  font-size:3rem;
+  margin-bottom:10px;
+}
+
+.chef-section{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  align-items:center;
+  gap:50px;
+  padding:120px 50px;
+  background:#fff7f0;
+}
+
+.chef-image img{
+  width:100%;
+  border-radius:30px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.chef-content h2{
+  font-size:3rem;
+  margin-bottom:20px;
+}
+
+.chef-content p{
+  font-size:1.1rem;
+  line-height:1.8;
+  margin-bottom:25px;
+}
+
+.chef-content button{
+  padding:15px 30px;
+  border:none;
+  border-radius:50px;
+  background:#ff7a00;
+  color:white;
+  font-weight:700;
+}
+
+.special-menu{
+  padding:120px 50px;
+  background:#111;
+  color:white;
+}
+
+.special-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:35px;
+  margin-top:50px;
+}
+
+.special-card{
+  background:#1c1c1c;
+  border-radius:25px;
+  overflow:hidden;
+  transition:0.4s;
+}
+
+.special-card:hover{
+  transform:translateY(-10px);
+}
+
+.special-card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+
+.special-info{
+  padding:25px;
+}
+
+.special-info h3{
+  font-size:1.7rem;
+  margin-bottom:10px;
+}
+
+.special-info p{
+  color:#ccc;
+  margin-bottom:15px;
+}
+
+.special-info span{
+  color:#ffb703;
+  font-size:1.4rem;
+  font-weight:800;
+}
+
+@media(max-width:768px){
+
+header{
+  padding:15px 20px;
+  flex-direction:column;
+  gap:15px;
+}
+
+.hero-content h1{
+  font-size:2.8rem;
+}
+
+.hero-content p{
+  font-size:1rem;
+}
+
+.products,
+.ads{
+  padding:80px 20px;
+}
+
+.section-title{
+  font-size:2rem;
+}
+
+.cart{
+  width:200px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🍔 Food Market</div>
+
+  <nav>
+    <a href="#home">Accueil</a>
+    <a href="#products">Produits</a>
+    <a href="#ads">Promotions</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Le Royaume Du Goût 🍕</h1>
+    <p>Sakafo matsiro • Livraison rapide • Qualité premium</p>
+    <button onclick="window.location.href='https://wa.me/261326690414'">
+  Commander Maintenant
+</button>
+  </div>
+</section>
+
+<div class="banner">
+  🔥 PROMOTION SPÉCIALE : Livraison gratuite dès 25 000 Ar d'achat 🔥
+</div>
+
+<section class="products" id="products">
+
+  <h2 class="section-title">Nos Délicieux Produits 🍟</h2>
+
+  <div class="product-grid">
+
+    <div class="card">
+      <div class="badge">BEST SELLER</div>
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Cheese Burger</h3>
+        <p>Burger géant avec fromage fondant et viande premium.</p>
+        <div class="price">12 000 Ar</div>
+        <button onclick="addToCart('Cheese Burger')">Ajouter Au Panier</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="badge">HOT</div>
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Pizza Royale</h3>
+        <p>Pizza familiale ultra gourmande avec sauce spéciale.</p>
+        <div class="price">25 000 Ar</div>
+        <button onclick="addToCart('Pizza Royale')">Ajouter Au Panier</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="badge">NEW</div>
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Salade Healthy</h3>
+        <p>Fraîcheur et vitamines pour votre santé.</p>
+        <div class="price">9 000 Ar</div>
+        <button onclick="addToCart('Salade Healthy')">Ajouter Au Panier</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="badge">SPICY</div>
+      <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Tacos Mixte</h3>
+        <p>Tacos savoureux avec sauce maison et frites.</p>
+        <div class="price">15 000 Ar</div>
+        <button onclick="addToCart('Tacos Mixte')">Ajouter Au Panier</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="badge">SUCRÉ</div>
+      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Donuts Chocolat</h3>
+        <p>Dessert ultra doux et délicieux au chocolat.</p>
+        <div class="price">6 000 Ar</div>
+        <button onclick="addToCart('Donuts Chocolat')">Ajouter Au Panier</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="badge">FRESH</div>
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Jus Naturel</h3>
+        <p>Boisson fraîche aux fruits naturels.</p>
+        <div class="price">4 000 Ar</div>
+        <button onclick="addToCart('Jus Naturel')">Ajouter Au Panier</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat-box">
+    <h1>+15K</h1>
+    <p>Clients satisfaits</p>
+  </div>
+
+  <div class="stat-box">
+    <h1>+120</h1>
+    <p>Menus disponibles</p>
+  </div>
+
+  <div class="stat-box">
+    <h1>24/7</h1>
+    <p>Service rapide</p>
+  </div>
+</section>
+
+<section class="chef-section">
+
+  <div class="chef-image">
+    <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?q=80&w=1200&auto=format&fit=crop">
+  </div>
+
+  <div class="chef-content">
+    <h2>Une expérience culinaire exceptionnelle 👨‍🍳</h2>
+
+    <p>
+      Découvrez des plats préparés par des chefs passionnés avec des ingrédients frais et une qualité premium.
+      Notre mission est d’offrir la meilleure expérience gastronomique moderne à Madagascar.
+    </p>
+
+    <button onclick="document.querySelector('.special-menu').scrollIntoView({behavior:'smooth'})">
+  Découvrir Notre Histoire
+</button>
+  </div>
+
+</section>
+
+<section class="special-menu">
+
+  <h2 class="section-title">Menu Spécial Du Jour ⭐</h2>
+
+  <div class="special-grid">
+
+    <div class="special-card">
+      <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?q=80&w=1200&auto=format&fit=crop">
+      <div class="special-info">
+        <h3>Chicken Crispy</h3>
+        <p>Poulet croustillant avec sauce spéciale.</p>
+        <span>18 000 Ar</span>
+      </div>
+    </div>
+
+    <div class="special-card">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200&auto=format&fit=crop">
+      <div class="special-info">
+        <h3>Double Burger</h3>
+        <p>Viande premium double étage.</p>
+        <span>20 000 Ar</span>
+      </div>
+    </div>
+
+    <div class="special-card">
+      <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?q=80&w=1200&auto=format&fit=crop">
+      <div class="special-info">
+        <h3>Petit Déjeuner VIP</h3>
+        <p>Petit déjeuner complet et délicieux.</p>
+        <span>14 000 Ar</span>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="ads" id="ads">
+
+  <h2 class="section-title">Publicités & Promotions 🎉</h2>
+
+  <div class="ads-container">
+
+    <div class="ad-box">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop">
+      <div class="ad-content">
+        <h2>Menu Familial</h2>
+        <p>Commandez pour toute la famille avec réduction spéciale.</p>
+      </div>
+    </div>
+
+    <div class="ad-box">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop">
+      <div class="ad-content">
+        <h2>Restaurant Premium</h2>
+        <p>Un service professionnel et une ambiance élégante.</p>
+      </div>
+    </div>
+
+    <div class="ad-box">
+      <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1200&auto=format&fit=crop">
+      <div class="ad-content">
+        <h2>Livraison Rapide</h2>
+        <p>Recevez votre commande en quelques minutes seulement.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="cart">
+  <h3>🛒 Votre Panier</h3>
+  <ul id="cartItems"></ul>
+</div>
+
+<section class="contact" id="contact">
+  <h2 class="section-title">Contactez-Nous 📞</h2>
+
+  <!-- WhatsApp direct -->
+  <p style="margin-bottom:20px;">
+    📲 WhatsApp rapide :
+    <a href="https://wa.me/261326690414" target="_blank">
+      Cliquez ici
+    </a>
+  </p>
+
+  <!-- Email formulaire -->
+  <form id="contact-form">
+  <input type="text" name="nom" placeholder="Votre nom" required>
+  <input type="email" name="email" placeholder="Votre email" required>
+  <textarea name="message" placeholder="Votre message" required></textarea>
+  <button type="submit">Envoyer Le Message</button>
+</form>
+</section>
+
+<footer>
+  <h2>🍔 Food Market Madagascar</h2>
+  <p>Le meilleur restaurant moderne et professionnel.</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(item){
+  cart.push(item);
+  renderCart();
+}
+
+function renderCart(){
+  const list = document.getElementById('cartItems');
+  list.innerHTML='';
+
+  cart.forEach(item => {
+    const li = document.createElement('li');
+    li.textContent = item;
+    list.appendChild(li);
+  });
+}
+</script>
+
+</body>
+</html>
